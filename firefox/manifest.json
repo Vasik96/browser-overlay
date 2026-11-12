@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "AdBlock",
+  "version": "1.2",
+  "description": "Malé okénko dole na stránce, přepínání Ctrl+Y.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "frame.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-window": {
+      "suggested_key": {
+        "default": "Ctrl+Y"
+      },
+      "description": "Zobrazit / skrýt okénko"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bottom-window@example.local",
+      "strict_min_version": "113.0"
+    }
+  }
+}

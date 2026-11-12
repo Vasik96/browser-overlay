@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <title>Bottom Window – nastavení</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; max-width: 480px; margin: 30px auto; }
+    label { display: block; margin: 14px 0 4px; font-weight: 600; }
+    input[type=text], input[type=number], select { width: 100%; padding: 6px; box-sizing: border-box; }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    button { margin-top: 20px; padding: 8px 18px; cursor: pointer; }
+    #status { margin-left: 10px; color: green; }
+    p { color: #666; }
+  </style>
+</head>
+<body>
+  <h2>Bottom Window</h2>
+  <p>Zobrazit / skrýt okénko: <b>Ctrl+Y</b></p>
+
+  <label for="url">URL stránky v okénku</label>
+  <input type="text" id="url" placeholder="https://example.com">
+
+  <div class="row">
+    <div>
+      <label for="width">Šířka (px)</label>
+      <input type="number" id="width" min="100" max="3000">
+    </div>
+    <div>
+      <label for="height">Výška (px)</label>
+      <input type="number" id="height" min="60" max="3000">
+    </div>
+  </div>
+
+  <label for="position">Pozice</label>
+  <select id="position">
+    <option value="left">Vlevo</option>
+    <option value="center">Na střed</option>
+    <option value="right">Vpravo</option>
+    <option value="full">Celá šířka</option>
+  </select>
+
+  <button id="save">Uložit</button><span id="status"></span>
+  <script src="options.js"></script>
+</body>
+</html>
