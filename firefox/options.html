@@ -2,21 +2,41 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
   <title>Bottom Window – nastavení</title>
   <style>
-    body { font: 14px system-ui, sans-serif; max-width: 480px; margin: 30px auto; }
+    :root { color-scheme: dark; }
+    body {
+      font: 14px system-ui, sans-serif; max-width: 480px; margin: 30px auto;
+      background: #1e1f22; color: #e3e3e3;
+    }
     label { display: block; margin: 14px 0 4px; font-weight: 600; }
-    input[type=text], input[type=number], select { width: 100%; padding: 6px; box-sizing: border-box; }
+    input[type=text], input[type=number], select {
+      width: 100%; padding: 6px; box-sizing: border-box;
+    }
+    input[type=text], input[type=number], select, button {
+      background: #2b2d31; color: inherit; border: 1px solid #45474d; border-radius: 6px;
+    }
+    input:focus, select:focus, button:focus-visible { outline: 2px solid #5b8def; outline-offset: 1px; }
     .row { display: flex; gap: 12px; }
     .row > div { flex: 1; }
-    button { margin-top: 20px; padding: 8px 18px; cursor: pointer; }
-    #status { margin-left: 10px; color: green; }
-    p { color: #666; }
+    button { padding: 6px 14px; cursor: pointer; }
+    button:hover { background: #35373c; }
+    #save { margin-top: 20px; padding: 8px 18px; background: #3b5bb5; border-color: #3b5bb5; }
+    #save:hover { background: #4a6ac4; }
+    #status { margin-left: 10px; color: #6ccf7f; }
+    .hotkey-row { display: flex; gap: 8px; }
+    #hotkey { flex: 1; font: 600 14px ui-monospace, monospace; text-align: left; }
+    #hotkey.recording { border-color: #5b8def; color: #9db8f5; }
+    label.check { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+    label.check input { width: 16px; height: 16px; margin: 0; }
+    .hint { margin: 6px 0 0; color: #9aa0a6; font-size: 13px; }
+    .hint.warn { color: #e8b25d; }
+    .hint a { color: #8fb0f5; cursor: pointer; }
   </style>
 </head>
 <body>
   <h2>Bottom Window</h2>
-  <p>Zobrazit / skrýt okénko: <b>Ctrl+Y</b></p>
 
   <label for="url">URL stránky v okénku</label>
   <input type="text" id="url" placeholder="https://example.com">
@@ -40,7 +60,21 @@
     <option value="full">Celá šířka</option>
   </select>
 
+  <label for="hotkey">Zkratka pro zobrazení / skrytí</label>
+  <div class="hotkey-row">
+    <button type="button" id="hotkey" title="Klikni a stiskni novou zkratku"></button>
+    <button type="button" id="hotkeyReset">Výchozí</button>
+  </div>
+  <p class="hint" id="hotkeyHint"></p>
+
+  <label class="check"><input type="checkbox" id="darkMode"> Tmavý režim okénka</label>
+  <p class="hint">
+    Pokud máš nainstalovaný Dark Reader a na dané stránce je zapnutý, použije se on.
+    Jinak se barvy stránky v okénku invertují (obrázky a videa zůstanou původní).
+  </p>
+
   <button id="save">Uložit</button><span id="status"></span>
+  <script src="hotkey.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

@@ -43,3 +43,9 @@ api.commands.onCommand.addListener(async (command) => {
     try { await api.tabs.sendMessage(tab.id, { type: "toggle" }); } catch {}
   }
 });
+
+// Zkratka stisknutá ve chvíli, kdy je fokus uvnitř okénka – předat hlavní stránce.
+api.runtime.onMessage.addListener((msg, sender) => {
+  if (!msg || msg.type !== "toggle-from-frame" || !sender.tab || sender.tab.id == null) return;
+  api.tabs.sendMessage(sender.tab.id, { type: "toggle" }, { frameId: 0 }).catch(() => {});
+});

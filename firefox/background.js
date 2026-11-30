@@ -43,3 +43,27 @@ api.commands.onCommand.addListener(async (command) => {
     try { await api.tabs.sendMessage(tab.id, { type: "toggle" }); } catch {}
   }
 });
+
+// Zkratka stisknutá ve chvíli, kdy je fokus uvnitř okénka – předat hlavní stránce.
+api.runtime.onMessage.addListener((msg, sender) => {
+  if (!msg || msg.type !== "toggle-from-frame" || !sender.tab || sender.tab.id == null) return;
+  api.tabs.sendMessage(sender.tab.id, { type: "toggle" }, { frameId: 0 }).catch(() => {});
+});
+
+// Firefox umí zkratku prohlížeče přenastavit podle zkratky z nastavení.
+async function syncCommand() {
+  const { hotkey } = await api.storage.local.get({ hotkey: BWHotkey.DEFAULT });
+  const shortcut = BWHotkey.commandShortcut(hotkey) || "";
+  try {
+    await api.commands.update({ name: "toggle-window", shortcut });
+  } catch {
+    // Neplatná / nepodporovaná kombinace – zkratku prohlížeče raději odebrat,
+    // ať nezůstane viset ta stará. Na stránce pak funguje přes content script.
+    try { await api.commands.update({ name: "toggle-window", shortcut: "" }); } catch {}
+  }
+}
+
+api.runtime.onInstalled.addListener(syncCommand);
+api.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.hotkey) syncCommand();
+});
