@@ -30,6 +30,8 @@ async function updateRules() {
 }
 
 api.runtime.onInstalled.addListener(updateRules);
+// Stav zobrazení se už neukládá – úklid po starších verzích.
+api.runtime.onInstalled.addListener(() => { api.storage.local.remove("visible").catch(() => {}); });
 api.runtime.onStartup.addListener(updateRules);
 api.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && (changes.url || changes.lastUrl)) updateRules();
@@ -40,14 +42,14 @@ api.commands.onCommand.addListener(async (command) => {
   if (command !== "toggle-window") return;
   const [tab] = await api.tabs.query({ active: true, currentWindow: true });
   if (tab && tab.id != null) {
-    try { await api.tabs.sendMessage(tab.id, { type: "toggle" }); } catch {}
+    try { await api.tabs.sendMessage(tab.id, { type: "toggle", source: "command" }); } catch {}
   }
 });
 
 // Zkratka stisknutá ve chvíli, kdy je fokus uvnitř okénka – předat hlavní stránce.
 api.runtime.onMessage.addListener((msg, sender) => {
   if (!msg || msg.type !== "toggle-from-frame" || !sender.tab || sender.tab.id == null) return;
-  api.tabs.sendMessage(sender.tab.id, { type: "toggle" }, { frameId: 0 }).catch(() => {});
+  api.tabs.sendMessage(sender.tab.id, { type: "toggle", source: "frame" }, { frameId: 0 }).catch(() => {});
 });
 
 // Firefox umí zkratku prohlížeče přenastavit podle zkratky z nastavení.

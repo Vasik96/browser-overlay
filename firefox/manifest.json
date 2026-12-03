@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AdBlock",
-  "version": "1.3",
+  "version": "1.4",
   "description": "Malé okénko dole na stránce, přepínání nastavitelnou zkratkou (výchozí Ctrl+Y).",
   "permissions": [
     "storage",
